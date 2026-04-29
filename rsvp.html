@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP · Tốt nghiệp 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7B3FA0;
+  --red: #C0272D;
+  --gold: #D4A017;
+  --cream: #faf6f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--purple);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.phone {
+  width: 360px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  animation: slideUp 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.hero {
+  background: linear-gradient(160deg, #7B3FA0, #4a1a6b);
+  padding: 36px 24px 48px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; top:-50px; right:-30px;
+  width:160px; height:160px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+
+.step-badge {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.hero-emoji { font-size: 36px; margin-bottom: 8px; }
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.hero p { font-size: 12px; opacity: 0.75; margin-bottom: 20px; }
+
+.vote-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.vote-btn {
+  padding: 11px 24px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.vote-btn:hover { transform: translateY(-2px); }
+
+.vote-btn.yes {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 4px 16px rgba(255,255,255,0.3);
+}
+
+.vote-btn.no {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.vote-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+.body { padding: 20px; }
+
+.section-label {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  flex: 1;
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  border: 1.5px solid #eee;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label { font-size: 11px; color: #999; margin-top: 4px; }
+
+.progress-wrap {
+  background: #eee;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--red));
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.percent-text {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 16px;
+}
+
+.attendees-title {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+
+.chip {
+  background: white;
+  border: 1.5px solid #eee;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.btn-next {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--purple), #4a1a6b);
+  color: white;
+  padding: 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 14px;
+  box-shadow: 0 6px 20px rgba(123,63,160,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(123,63,160,0.5); }
+
+.progress-bar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 0 6px;
+}
+
+.dot { width: 24px; height: 4px; border-radius: 2px; background: #ddd; }
+.dot.active { background: var(--purple); }
+.dot.current { background: var(--gold); width: 32px; }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #333;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.loading { color: #aaa; font-size: 12px; text-align: center; padding: 10px; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="hero">
+    <div class="step-badge">2</div>
+    <div class="hero-emoji">🎉</div>
+    <h2>Có đến lễ không?</h2>
+    <p>Báo trước để mình mong ngóng nha</p>
+    <div class="vote-btns">
+      <button class="vote-btn yes" id="btnYes" onclick="vote('yes')">✓ Có đến!</button>
+      <button class="vote-btn no" id="btnNo" onclick="vote('no')">Tiếc quá...</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-label">Kết quả thực tế</div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num" id="yesCount" style="color:var(--purple)">–</div>
+        <div class="stat-label">Có đến 😍</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="noCount" style="color:#999">–</div>
+        <div class="stat-label">Tiếc quá 🥺</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="bar" style="width:0%"></div>
+    </div>
+    <div class="percent-text" id="percentText">Đang tải...</div>
+
+    <div class="attendees-title">Ai sẽ đến</div>
+    <div class="chips" id="chipList">
+      <div class="loading">Đang tải danh sách...</div>
+    </div>
+
+    <a href="gallery.html" class="btn-next">Tiếp →</a>
+
+    <div class="progress-bar">
+      <div class="dot active"></div>
+      <div class="dot current"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="supabase.js"></script>
+<script>
+let voted = localStorage.getItem("grad_voted");
+
+if (voted) {
+  document.getElementById("btnYes").disabled = true;
+  document.getElementById("btnNo").disabled = true;
+}
+
+async function vote(type) {
+  if (localStorage.getItem("grad_voted")) {
+    showToast("Bạn đã bình chọn rồi! 🙈");
+    return;
+  }
+
+  const name = localStorage.getItem("grad_name") || "Bạn";
+  const sticker = localStorage.getItem("grad_sticker") || "💛";
+
+  document.getElementById("btnYes").disabled = true;
+  document.getElementById("btnNo").disabled = true;
+
+  try {
+    await supabase.from('rsvp').insert({
+      name: name,
+      attending: type === 'yes',
+      sticker: sticker
+    });
+
+    localStorage.setItem("grad_voted", type);
+    showToast(type === 'yes' ? "Mình đợi bạn nha! 🥳" : "Tiếc quá, nhớ mình nha 🥺");
+  } catch(e) {
+    // Fallback to localStorage if Supabase not configured
+    localStorage.setItem("grad_voted", type);
+    localStorage.setItem("grad_local_vote_" + Date.now(), JSON.stringify({name, attending: type === 'yes', sticker}));
+    showToast(type === 'yes' ? "Đã ghi nhận! 🥳" : "Tiếc quá! 🥺");
+  }
+
+  loadStats();
+}
+
+async function loadStats() {
+  try {
+    const { data } = await supabase.from('rsvp').select('*');
+    if (!data) return;
+
+    const yes = data.filter(r => r.attending).length;
+    const no = data.filter(r => !r.attending).length;
+    const total = yes + no;
+    const percent = total ? Math.round((yes / total) * 100) : 0;
+
+    document.getElementById("yesCount").textContent = yes;
+    document.getElementById("noCount").textContent = no;
+    document.getElementById("bar").style.width = percent + "%";
+    document.getElementById("percentText").textContent =
+      `${percent}% sẽ đến · ${total} người đã trả lời`;
+
+    const chipList = document.getElementById("chipList");
+    chipList.innerHTML = "";
+    data.filter(r => r.attending).forEach(r => {
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = `${r.sticker || '💛'} ${r.name}`;
+      chipList.appendChild(chip);
+    });
+
+    if (chipList.children.length === 0) {
+      chipList.innerHTML = '<div class="loading">Chưa có ai RSVP</div>';
+    }
+
+  } catch(e) {
+    // Fallback: show local data
+    document.getElementById("yesCount").textContent = "?";
+    document.getElementById("noCount").textContent = "?";
+    document.getElementById("percentText").textContent = "Cần cấu hình Supabase để xem";
+    document.getElementById("chipList").innerHTML = '<div class="loading">Chưa kết nối database</div>';
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+loadStats();
+setInterval(loadStats, 15000); // refresh every 15s
+</script>
+</body>
+</html>

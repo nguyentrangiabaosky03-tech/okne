@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tốt nghiệp 2025 🎓</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0272D;
+  --gold: #D4A017;
+  --cream: #faf6f0;
+  --dark: #1a1208;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--red);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.phone {
+  width: 360px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  animation: slideUp 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(40px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.hero {
+  background: linear-gradient(160deg, #C0272D 0%, #8B0000 100%);
+  padding: 40px 24px 50px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(212,160,23,0.15);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -20px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.avatar {
+  width: 100px; height: 120px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  min-height: 36px;
+}
+
+.hero-sub {
+  font-size: 12px;
+  opacity: 0.75;
+  margin: 6px 0 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.18);
+  letter-spacing: 0.3px;
+}
+
+.tag.gold { background: var(--gold); color: white; font-weight: 500; }
+
+.body { padding: 20px; }
+
+.section-label {
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.field {
+  background: white;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid #eee;
+  transition: border-color 0.2s;
+}
+
+.field:focus-within { border-color: var(--gold); }
+
+.field label {
+  display: block;
+  font-size: 10px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: transparent;
+}
+
+.sticker-box {
+  background: #fff8e8;
+  border: 1.5px solid #f0d890;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.sticker-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9a6500;
+  margin-bottom: 4px;
+}
+
+.sticker-sub {
+  font-size: 10px;
+  color: #b87c00;
+  margin-bottom: 10px;
+}
+
+.stickers { display: flex; gap: 10px; }
+
+.sticker-btn {
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  transition: transform 0.15s, background 0.15s;
+  border: 2px solid transparent;
+}
+
+.sticker-btn:hover { transform: scale(1.2); }
+.sticker-btn.selected { border-color: var(--gold); background: #fff3cc; }
+
+.btn-next {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--red), #8B0000);
+  color: white;
+  padding: 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 6px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 6px 20px rgba(192,39,45,0.4);
+}
+
+.btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(192,39,45,0.5);
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 0 6px;
+}
+
+.dot {
+  width: 24px; height: 4px;
+  border-radius: 2px;
+  background: #ddd;
+}
+
+.dot.active { background: var(--red); }
+.dot.current { background: var(--gold); width: 32px; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="hero">
+    <div class="avatar">🎓</div>
+    <div class="hero-name" id="showName">Tên của bạn</div>
+    <div class="hero-sub">UEL · K22408CA · Class of 2025</div>
+    <div class="tags">
+      <div class="tag">Kinh tế</div>
+      <div class="tag">Sáng tạo</div>
+      <div class="tag gold">2025 ✦</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-label">Để lại dấu ấn của bạn</div>
+
+    <div class="field">
+      <label>Tên đầy đủ của bạn</label>
+      <input id="name" placeholder="Họ và tên...">
+    </div>
+
+    <div class="field">
+      <label>Mối quan hệ với mình</label>
+      <input id="relation" placeholder="Bạn thân / Người yêu / Thầy cô...">
+    </div>
+
+    <div class="field">
+      <label>Kỷ niệm đáng nhớ nhất</label>
+      <input id="memory" placeholder="1 câu thôi nha ✨">
+    </div>
+
+    <div class="sticker-box">
+      <div class="sticker-title">Vibe của mình với bạn là...</div>
+      <div class="sticker-sub">Chọn 1 sticker mô tả mối quan hệ</div>
+      <div class="stickers">
+        <span class="sticker-btn" onclick="selectSticker(this,'🌸')">🌸</span>
+        <span class="sticker-btn" onclick="selectSticker(this,'💛')">💛</span>
+        <span class="sticker-btn" onclick="selectSticker(this,'🔥')">🔥</span>
+        <span class="sticker-btn" onclick="selectSticker(this,'🤝')">🤝</span>
+        <span class="sticker-btn" onclick="selectSticker(this,'👨‍👩‍👧')">👨‍👩‍👧</span>
+        <span class="sticker-btn" onclick="selectSticker(this,'💼')">💼</span>
+      </div>
+    </div>
+
+    <a href="rsvp.html" class="btn-next" onclick="saveStep1()">Tiếp tục →</a>
+
+    <div class="progress-bar">
+      <div class="dot current"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const nameInput = document.getElementById("name");
+const showName = document.getElementById("showName");
+
+// Restore saved data
+const savedName = localStorage.getItem("grad_name");
+if (savedName) { nameInput.value = savedName; showName.textContent = savedName; }
+if (localStorage.getItem("grad_relation")) document.getElementById("relation").value = localStorage.getItem("grad_relation");
+if (localStorage.getItem("grad_memory")) document.getElementById("memory").value = localStorage.getItem("grad_memory");
+
+// Restore sticker
+const savedSticker = localStorage.getItem("grad_sticker");
+if (savedSticker) {
+  document.querySelectorAll('.sticker-btn').forEach(btn => {
+    if (btn.textContent === savedSticker) btn.classList.add('selected');
+  });
+}
+
+nameInput.addEventListener("input", function() {
+  showName.textContent = this.value || "Tên của bạn";
+});
+
+function selectSticker(el, sticker) {
+  document.querySelectorAll('.sticker-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  localStorage.setItem("grad_sticker", sticker);
+}
+
+function saveStep1() {
+  localStorage.setItem("grad_name", document.getElementById("name").value);
+  localStorage.setItem("grad_relation", document.getElementById("relation").value);
+  localStorage.setItem("grad_memory", document.getElementById("memory").value);
+}
+</script>
+</body>
+</html>
